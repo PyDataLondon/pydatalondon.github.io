@@ -8,16 +8,20 @@
       "url": "https://github.com/DigitalMindCH/twister"
   },
   "devDependencies": {
+    "autoprefixer": "^10.7.1",
     "grunt": "^1.6.3",
-    "grunt-autoprefixer": "^3.0.4",
     "grunt-build-control": "^0.7.1",
-    "grunt-contrib-imagemin": "^4.0.0",
-    "grunt-contrib-jshint": "~3.2.0",
-    "grunt-contrib-nodeunit": "~5.0.0",
-    "grunt-contrib-sass": "^2.0.0",
     "grunt-contrib-uglify": "^5.2.2",
     "grunt-contrib-watch": "^1.1.0",
     "grunt-sass": "^3.1.0",
-    "grunt-shell": "^4.0.0"
+    "grunt-shell": "^4.0.0",
+    "postcss": "^8.5.35"
+  },
+  "overrides": {
+    "js-yaml": "3.15.3",
+    "lodash": "4.18.1",
+    "minimatch": "3.1.5",
+    "semver": "5.7.3",
+    "shelljs": "0.10.0"
   }
 }

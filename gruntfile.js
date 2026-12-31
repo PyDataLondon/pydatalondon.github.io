@@ -1,4 +1,7 @@
 module.exports = function(grunt) {
+    const fs = require('fs');
+    const postcss = require('postcss');
+    const autoprefixer = require('autoprefixer');
 
     // Project configuration.
     grunt.initConfig({
@@ -80,9 +83,26 @@ module.exports = function(grunt) {
     grunt.loadNpmTasks('grunt-contrib-uglify');
     grunt.loadNpmTasks('grunt-sass');
     grunt.loadNpmTasks('grunt-contrib-watch');
-    grunt.loadNpmTasks('grunt-autoprefixer');
     grunt.loadNpmTasks('grunt-shell');
     grunt.loadNpmTasks('grunt-build-control');
+
+    grunt.registerTask('autoprefixer', 'Add vendor prefixes to CSS', function () {
+        const done = this.async();
+        const files = grunt.file.expand(grunt.config.get('autoprefixer.no_dest.src'));
+
+        Promise.all(files.map(async function (file) {
+            const css = fs.readFileSync(file, 'utf8');
+            const result = await postcss([
+                autoprefixer({ overrideBrowserslist: ['> 1%'] })
+            ]).process(css, { from: file, to: file });
+            fs.writeFileSync(file, result.css);
+        })).then(function () {
+            done();
+        }).catch(function (error) {
+            grunt.log.error(error);
+            done(false);
+        });
+    });
 
     // Default task(s).
 
